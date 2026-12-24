@@ -28,10 +28,10 @@ set(SRC_FILES
 	src/windows/windows_data.cpp
 	src/windows/d3d_info.cpp
 	src/windows/vulkan_info.cpp
-	# The fork's mobile backends (ccpshanghai/pdm mobile-exp). Each guards itself on its platform;
+	# The fork's Android backend (ccpshanghai/pdm mobile-exp), which guards itself on its platform;
 	# linux_data.cpp, which the NDK's __linux__ would otherwise select on Android too, excludes
 	# __ANDROID__, and the CPU fields on Android come from linux/cpu_linux.cpp (aarch64 Linux).
-	src/ios/ios_data.mm
+	# The iOS backend is added below: a Linux host has no Objective-C++ compiler.
 	src/android/android_data.cpp
 )
 
@@ -91,6 +91,10 @@ if (IOS)
 	find_library(Metal Metal)
 	find_library(UIKit UIKit)
 	find_library(Foundation Foundation)
+	target_sources(pdm
+		PRIVATE
+			src/ios/ios_data.mm
+	)
 	target_link_libraries(pdm ${Metal} ${UIKit} ${Foundation})
 endif()
 
