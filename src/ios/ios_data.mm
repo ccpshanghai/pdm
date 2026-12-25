@@ -1,8 +1,7 @@
 // Copyright © 2026 CCP ehf.
 
 // iOS system-inventory backend. Counterpart to src/macos/macos_data.mm, which guards itself
-// on TARGET_OS_OSX and therefore contributes nothing here. SRC_FILES is flat and each source
-// guards itself, so this file is compiled on every target and must gate itself the same way.
+// on TARGET_OS_OSX and therefore contributes nothing here. Only iOS builds compile this file.
 #if defined( __APPLE__ )
 #include <TargetConditionals.h>
 #endif
